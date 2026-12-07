@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f4f0" />
+    <title>사고력 챌린지 — 퍼즐 게임</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="quiz.css" />
+    <link rel="stylesheet" href="brain-game.css" />
+  </head>
+  <body>
+    <div class="quiz-app">
+      <header class="quiz-header">
+        <a class="quiz-brand" href="game.html"><span class="quiz-brand-mark">?</span><span>사고력<span>챌린지</span><small>THINK · SOLVE · SCORE</small></span></a>
+        <div class="header-center"><span class="live-pill"><i></i> 10문제 챌린지</span></div>
+        <a class="back-home" href="moba.html">⚔ 넥서스 러시</a>
+      </header>
+
+      <main>
+        <section class="intro brain-intro">
+          <div class="intro-copy">
+            <div class="eyebrow"><span></span> BRAIN POWER CHALLENGE</div>
+            <h1>생각을 뒤집고,<br /><em>점수에 도전!</em></h1>
+            <p>논리·수리·공간 추론 퍼즐 10개를 풀어보세요.<br />연속 정답으로 점수를 높이고 마지막에 결과를 확인해요.</p>
+            <div class="intro-meta"><span>✦ 정답마다 100점</span><span>⚡ 연속 정답 보너스</span><span>♢ 결과 리포트</span></div>
+          </div>
+          <div class="intro-art brain-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-orbit orbit-a">?</div><div class="art-orbit orbit-b">✦</div><div class="art-sun">✧</div><span class="art-star star-a">✦</span><span class="art-star star-b">✧</span><span class="art-star star-c">·</span></div>
+        </section>
+
+        <section class="content-grid brain-grid">
+          <div class="video-column">
+            <div class="section-head"><div><div class="section-kicker">VIDEO INSPIRATION</div><h2>참고 영상 보기</h2></div><span class="video-count">VIDEO <b id="video-index">01</b> / 03</span></div>
+            <div class="video-tabs" role="tablist" aria-label="참고 영상 선택">
+              <button class="video-tab selected" type="button" role="tab" aria-selected="true" data-video="first"><span class="tab-number">01</span><span><b>정답 듣는 순간 아하! 창의력 문제</b><small>tvN D ENT · 문제 접근법</small></span><span class="tab-arrow">↗</span></button>
+              <button class="video-tab" type="button" role="tab" aria-selected="false" data-video="second"><span class="tab-number">02</span><span><b>창의적으로 풀어야 하는 문제 모음</b><small>Diggle Classic · 사고력 퍼즐</small></span><span class="tab-arrow">↗</span></button>
+              <button class="video-tab" type="button" role="tab" aria-selected="false" data-video="third"><span class="tab-number">03</span><span><b>수학 문제로 만나는 신기한 발상</b><small>Diggle Classic · 수학 문제</small></span><span class="tab-arrow">↗</span></button>
+            </div>
+            <div class="video-frame"><iframe id="video-player" src="https://www.youtube-nocookie.com/embed/w94I6eEWDgY?rel=0" title="사고력 문제 참고 영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <a class="youtube-link" id="youtube-link" href="https://youtu.be/w94I6eEWDgY" target="_blank" rel="noopener noreferrer">YouTube에서 영상 보기 <span>↗</span></a>
+            <div class="source-note"><span>ⓘ</span><p>영상은 참고 자료로 연결해두었어요. 퀴즈 문항은 영상에서 복사하지 않고 직접 만든 <b>오리지널 퍼즐</b>입니다.</p></div>
+            <div class="iq-disclaimer">게임 IQ는 정답 수를 바탕으로 한 놀이용 점수이며, 실제 지능검사 결과가 아닙니다.</div>
+          </div>
+
+          <section class="quiz-card brain-card" aria-live="polite">
+            <div class="quiz-card-top"><div><div class="section-kicker">LOGIC · MATH · PATTERN</div><h2>사고력 퀴즈</h2></div><div class="score-pill">✦ <span id="score">0</span>점</div></div>
+            <div class="progress-label"><span id="question-count">문제 1 / 10</span><span id="streak-label">연속 정답 0</span></div>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+            <div id="question-area"></div>
+          </section>
+        </section>
+        <footer class="quiz-footer"><span>사고력 챌린지</span><span>정답을 고르고 풀이를 확인하세요 · 숫자키 1–4도 사용 가능</span></footer>
+      </main>
+    </div>
+    <script src="brain-game.js"></script>
+  </body>
+</html>

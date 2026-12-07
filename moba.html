@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111a24" />
+    <title>넥서스 러시 — 오리지널 미니 MOBA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="game.css" />
+  </head>
+  <body>
+    <main class="game-app">
+      <header class="game-header">
+        <a class="game-brand" href="index.html"><span class="brand-glyph">✦</span><span>넥서스 <b>러시</b><small>LANE BATTLE</small></span></a>
+        <div class="match-status"><span class="live-dot"></span> 훈련 전장 <span class="status-divider">·</span> 싱글 플레이</div>
+        <div class="game-header-links"><a class="back-link quiz-back-link" href="quiz.html">🧠 영상 퀴즈</a><a class="back-link" href="index.html">← 오답노트로</a></div>
+      </header>
+
+      <section class="game-layout">
+        <div class="arena-column">
+          <div class="arena-top">
+            <div class="team-label"><span class="team-dot blue-dot"></span> 푸른 진영 <span class="vs">VS</span> <span class="team-dot red-dot"></span> 붉은 진영</div>
+            <div class="match-clock" id="match-clock">00:00</div>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="arena" aria-label="넥서스 러시 전장"></canvas>
+            <div class="game-overlay" id="game-overlay">
+              <div class="overlay-card"><div class="overlay-emblem" id="overlay-emblem">✦</div><div class="overlay-kicker">MATCH COMPLETE</div><h1 id="overlay-title">승리!</h1><p id="overlay-copy">적 넥서스를 무너뜨렸어요.</p><button class="restart-button" id="restart-button">다시 플레이 <span>↻</span></button></div>
+            </div>
+          </div>
+          <div class="arena-footer"><span><i class="legend-player"></i> 나</span><span><i class="legend-ally"></i> 아군 미니언</span><span><i class="legend-enemy"></i> 적 유닛</span><span class="footer-tip">마우스로 이동 지점을 지정할 수 있어요</span></div>
+          <div class="mobile-controls" aria-label="터치 조작">
+            <span>전장을 터치해 이동</span>
+            <div><button type="button" data-mobile-action="attack">공격</button><button type="button" data-mobile-action="q">Q · 별빛</button><button type="button" data-mobile-action="e">E · 회복</button></div>
+          </div>
+        </div>
+
+        <aside class="game-side">
+          <section class="champion-card">
+            <div class="champion-art"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="champion-sigil">✦</div><div class="art-spark spark-one">✧</div><div class="art-spark spark-two">✦</div><div class="champion-level">LV. <span id="player-level">1</span></div></div>
+            <div class="champion-info"><div class="champion-role">ARCANE DUELIST</div><h2>별빛 검객</h2><p>빛의 검으로 전장을 가르는 수호자</p></div>
+            <div class="bar-block"><div class="bar-caption"><span>체력</span><b id="health-text">100 / 100</b></div><div class="meter health-meter"><span id="health-bar"></span></div></div>
+            <div class="bar-block mana-block"><div class="bar-caption"><span>기력</span><b id="mana-text">60 / 60</b></div><div class="meter mana-meter"><span id="mana-bar"></span></div></div>
+          </section>
+
+          <section class="objective-card">
+            <div class="side-heading"><span>전장 목표</span><span class="objective-icon">◈</span></div>
+            <div class="objective-row"><span class="objective-symbol enemy-symbol">◆</span><div class="objective-copy"><strong>적 수정탑</strong><small>무너뜨리면 승리!</small></div><div class="objective-hp"><span id="enemy-tower-text">500</span><small>HP</small></div></div>
+            <div class="objective-meter enemy-meter"><span id="enemy-tower-bar"></span></div>
+            <div class="objective-row own-objective"><span class="objective-symbol own-symbol">◆</span><div class="objective-copy"><strong>아군 수정탑</strong><small>지켜내세요</small></div><div class="objective-hp"><span id="ally-tower-text">500</span><small>HP</small></div></div>
+            <div class="objective-meter ally-meter"><span id="ally-tower-bar"></span></div>
+          </section>
+
+          <section class="controls-card">
+            <div class="side-heading"><span>조작 방법</span><span class="controls-sub">KEYBOARD</span></div>
+            <div class="control-row"><span class="key-cluster"><kbd>W</kbd><span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></span><span>이동</span></div>
+            <div class="control-row"><span class="key-cluster"><kbd>클릭</kbd></span><span>이동 지점 지정</span></div>
+            <div class="control-row"><span class="key-cluster"><kbd>Space</kbd></span><span>기본 공격</span></div>
+            <div class="control-row"><span class="key-cluster"><kbd>Q</kbd></span><span>별빛 폭발 <small>광역 피해</small></span></div>
+            <div class="control-row"><span class="key-cluster"><kbd>E</kbd></span><span>빛의 가호 <small>체력 회복</small></span></div>
+          </section>
+
+          <section class="skill-card">
+            <div class="side-heading"><span>스킬</span><span class="skill-hint">적절한 순간에 사용하세요</span></div>
+            <div class="skill-row"><div class="skill-icon q-icon">✴<kbd>Q</kbd></div><div class="skill-desc"><strong>별빛 폭발</strong><small>주변 적에게 피해를 줍니다</small></div><span class="cooldown" id="q-cooldown">준비</span></div>
+            <div class="skill-row"><div class="skill-icon e-icon">✧<kbd>E</kbd></div><div class="skill-desc"><strong>빛의 가호</strong><small>체력을 회복합니다</small></div><span class="cooldown" id="e-cooldown">준비</span></div>
+          </section>
+          <div class="side-note">미니언과 함께 전진하고, 적 수정탑을 파괴하세요.</div>
+        </aside>
+      </section>
+      <footer class="game-bottom"><span>넥서스 러시</span><span>오리지널 미니 MOBA · 연습 전장</span></footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>

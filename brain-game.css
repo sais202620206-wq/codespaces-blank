@@ -1,0 +1,20 @@
+.brain-intro { background: linear-gradient(110deg, #ece8d9 0%, #eae7dc 52%, #e5e2d5 100%); }
+.brain-intro .intro-copy { max-width: 600px; }
+.brain-art { margin-right: 55px; }
+.brain-grid { grid-template-columns: minmax(0, .95fr) minmax(360px, 1fr); }
+.brain-card { padding: 20px; }
+.brain-card .question-text { font-size: 15px; }
+.iq-disclaimer { margin-top: 9px; color: #aaa597; font-size: 7px; line-height: 1.6; }
+.challenge-result { padding: 20px 2px 6px; text-align: center; animation: show .25s ease; }
+.result-medal.iq-medal { color: #fff8df; background: linear-gradient(145deg, #bba36e, #8f7747); border: 0; box-shadow: 0 7px 18px #82724730; }
+.iq-score-label { margin-top: 18px; color: #9c895c; font-size: 8px; font-weight: 800; letter-spacing: 1.4px; }
+.iq-score { margin: 3px 0 0; color: #3c3b32; font-size: 48px; font-weight: 800; line-height: 1.1; letter-spacing: -2px; }
+.iq-score small { margin-left: 5px; color: #a48b56; font-size: 13px; letter-spacing: 0; }
+.iq-result-note { max-width: 250px; margin: 9px auto 15px; color: #8f8b7f; font-size: 9px; line-height: 1.7; }
+.iq-result-note strong { color: #8c7446; }
+.brain-result-stats { display: flex; justify-content: center; gap: 7px; }
+.brain-result-stats span { padding: 7px 9px; color: #777467; background: #f3f1e9; border-radius: 6px; font-size: 8px; }
+.iq-result-disclaimer { margin: 12px auto 0; color: #aaa597; font-size: 7px; line-height: 1.6; }
+.brain-restart { margin-top: 16px; }
+@media (max-width: 850px) { .brain-grid { grid-template-columns: minmax(0, 1fr) minmax(310px, .95fr); }.brain-art { margin-right: 8px; } }
+@media (max-width: 700px) { .brain-grid { grid-template-columns: 1fr; }.brain-card { grid-row: 1; }.video-column { grid-row: 2; } }
